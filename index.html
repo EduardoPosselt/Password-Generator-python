@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Password Generator</h1>
+            <p class="subtitle">Create strong and secure passwords</p>
+            
+            <div class="input-group">
+                <label for="length">Password Length:</label>
+                <div class="length-control">
+                    <input type="range" id="length" min="4" max="50" value="16">
+                    <input type="number" id="lengthNumber" min="4" max="50" value="16">
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="useLetters" checked>
+                    <span>Include Letters (A-Z, a-z)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="useDigits" checked>
+                    <span>Include Numbers (0-9)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="useSymbols" checked>
+                    <span>Include Symbols (!@#$%&*)</span>
+                </label>
+            </div>
+
+            <button id="generateBtn" class="btn-generate">Generate Password</button>
+
+            <div class="result-section">
+                <div class="password-display">
+                    <input type="text" id="passwordOutput" readonly placeholder="Your password will appear here">
+                    <button id="copyBtn" class="btn-copy">Copy</button>
+                </div>
+
+                <div class="strength-info">
+                    <div class="entropy-display">
+                        <span>Entropy:</span>
+                        <span id="entropyValue">0.0</span>
+                        <span>bits</span>
+                    </div>
+                    <div class="strength-meter">
+                        <div id="strengthBar" class="strength-bar"></div>
+                    </div>
+                    <div class="strength-label" id="strengthLabel">-</div>
+                </div>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
